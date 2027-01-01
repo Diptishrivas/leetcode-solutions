@@ -1,21 +1,13 @@
 class Solution(object):
     def fib(self, n):
-        
-        dp={}
-        def fun(n):
-            if n==0 or n==1:
-                return n
-            if n in dp:
-                return dp[n]
-       
-            a=fun(n-1)
-            b=fun(n-2)
+        """
+        :type n: int
+        :rtype: int
+        """
 
-            ans=a+b
+        a=0
+        b=1
+        for i in range(n):
+            a, b=b, a+b
 
-            dp[n]=ans
-
-            return ans    
-
-        return fun(n)
-
+        return a
